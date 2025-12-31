@@ -1,0 +1,52 @@
+﻿<Window x:Class="Library.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Library"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="1000"
+        >
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" Grid.Row="0" Margin="0,0,0,10">
+            <Label Content="По названию:" />
+            <TextBox x:Name="nameFilter" Width="150" Margin="5" Height="20" />
+            <Label Content="По автору:" />
+            <TextBox x:Name="authorFilter" Width="150" Margin="5" Height="20" />
+            <Label Content="По году:" />
+            <TextBox x:Name="yearFilter" Width="100" Margin="5" Height="20" />
+            <Label Content="По статусу:" />
+            <ComboBox x:Name="statusFilter" Width="150" Margin="5" Height="20" />
+            <Button Content="Фильтровать" Click="FilterButton_Click" Margin="5" Height="30" />
+        </StackPanel>
+
+        <!-- Books Grid -->
+        <DataGrid x:Name="booksGrid" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" MouseDoubleClick="booksGrid_MouseDoubleClick">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="*" />
+                <DataGridTextColumn Header="Автор" Binding="{Binding Author.Name}" Width="150" />
+                <DataGridTextColumn Header="Год издания" Binding="{Binding Publicated.Year}" Width="100" />
+                <DataGridTextColumn Header="Жанр" Binding="{Binding Genre.Name}" Width="150" />
+                <DataGridTextColumn Header="Статус" Binding="{Binding Status.Name}" Width="150" />
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Orientation="Horizontal" Margin="10,35,0,0">
+            <RadioButton x:Name="LightThemeRadio" Content="Светлая тема" 
+                 IsChecked="True" Checked="ThemeRadio_Checked" 
+                 GroupName="ThemeGroup" Margin="5"/>
+            <RadioButton x:Name="DarkThemeRadio" Content="Тёмная тема" 
+                 Checked="ThemeRadio_Checked" 
+                 GroupName="ThemeGroup" Margin="5"/>
+        </StackPanel>
+
+        <!-- Add Button -->
+        <Button Content="Добавить книгу" Grid.Row="2" HorizontalAlignment="Right" Margin="0,10,0,0" Click="AddButton_Click" />
+    </Grid>
+</Window>
